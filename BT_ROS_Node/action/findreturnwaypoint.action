@@ -1,0 +1,9 @@
+#goal definition
+int32 detected
+---
+#result definition
+float32  cpadist
+---
+#feedback
+float64  cpacur
+

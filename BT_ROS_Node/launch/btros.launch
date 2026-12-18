@@ -1,0 +1,9 @@
+<launch> 
+<node pkg="BT_ROS_Node" type="findreturnwaypoint" name="findreturnwaypoint" output="screen"/>
+<node pkg="BT_ROS_Node" type="findnextwaypoint" name="findnextwaypoint" output="screen"/>
+<node pkg="BT_ROS_Node" type="TurnLeft_LOC_I" name="TurnLeft_LOC_I" output="screen"/>
+<node pkg="BT_ROS_Node" type="trajectorygen1" name="trajectorygen1" output="screen"/>
+<node pkg="BT_ROS_Node" type="agent1" name="agent1" output="screen"/>
+<node pkg="BT_ROS_Node" type="agent2" name="agent2" output="screen"/>
+<node pkg="BT_ROS_Node" type="PSU" name="PSU" output="screen"/>
+</launch> 

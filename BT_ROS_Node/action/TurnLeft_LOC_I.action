@@ -1,0 +1,8 @@
+#goal definition
+float32 loc1
+---
+#result definition
+float32  loc1last
+---
+#feedback
+float32  loc1cur

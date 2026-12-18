@@ -1,0 +1,8 @@
+# Trajectory gen 1 goal definition
+int32 start1
+---
+#result definition
+string id1
+---
+#feedback
+int32 states1

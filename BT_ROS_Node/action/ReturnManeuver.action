@@ -1,0 +1,8 @@
+#goal definition
+float32 selected
+---
+#result definition
+float32  selectedlast
+---
+#feedback
+float32  selectedcur

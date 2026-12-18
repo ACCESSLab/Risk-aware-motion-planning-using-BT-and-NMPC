@@ -1,0 +1,12 @@
+#goal definition
+int32 taskcondtion
+---
+#result definition
+int32 taskcost
+int32 starttime
+int32 endtime
+int32 agentID
+---
+#feedback
+int32 condition
+int32 level
