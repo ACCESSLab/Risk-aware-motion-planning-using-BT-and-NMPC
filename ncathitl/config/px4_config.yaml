@@ -1,0 +1,57 @@
+# Keep this 'conn' section minimal or remove it entirely.
+# If you keep it, DO NOT set an unknown mav type.
+# conn:
+#   heartbeat_mav_type: quadrotor   # or remove this whole block
+
+# Strongly reduce traffic
+plugin_blacklist: [
+  'actuator_control',
+  'adsb',
+  'cam_imu_sync',
+  'companion_process_status',
+  'debug_value',
+  'distance_sensor',
+  'fake_gps',
+  'ftp',
+  'geofence',
+  'gps_rtk',
+  'image_pub',
+  'log_transfer',
+  'manual_control',
+  'mount_control',
+  'nav_controller_output',
+  'param',
+  'px4flow',
+  'rangefinder',
+  'safety_area',
+  'vibration',
+  'vision_pose_estimate',
+  'vision_speed_estimate',
+  'wheel_odometry'
+]
+
+plugin_whitelist: [
+  'sys_status',
+  'sys_time',
+  'imu',
+  'local_position',
+  'global_position',
+  'setpoint_position',
+  'setpoint_velocity',
+  'command',
+  'waypoint'
+]
+
+# Throttle the heavy hitters
+imu:
+  update_rate: 10.0
+
+local_position:
+  update_rate: 5.0
+
+global_position:
+  update_rate: 2.0
+
+sys_status:
+  update_rate: 1.0
+

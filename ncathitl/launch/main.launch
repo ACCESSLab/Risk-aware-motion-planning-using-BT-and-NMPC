@@ -1,0 +1,14 @@
+<launch>
+
+    <!-- MAVROS-->
+    <include file="$(env PX4_HOME)/launch/mavros_posix_sitl.launch">
+    
+    <!-- Add argument name and value here to change from drone to rover -->
+      <arg name="vehicle" value="standard_vtol"/> 
+    </include>
+
+    <!-- Your package node-->
+    <node pkg="ncatsitl" type="square.py" name="rover_node"  required="true" output="screen">
+    </node>
+
+</launch>

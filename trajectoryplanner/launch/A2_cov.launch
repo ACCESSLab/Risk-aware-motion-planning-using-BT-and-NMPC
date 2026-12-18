@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- A2: predicted covariance, no inflation, hard
+     roslaunch <pkg> A2_cov.launch v_stall:=<m/s>
+     prediction node (started separately): rosrun <pkg> PIT_node.py _run_tag:=A2 _seed:=0 -->
+<launch>
+  <arg name="slack_retry" default="false"/>
+  <include file="$(dirname)/ablation_common.launch">
+    <arg name="tag"          value="A2"/>
+    <arg name="use_pred_cov" value="true"/>
+    <arg name="inflation_ft" value="0"/>
+    <arg name="soft_w"       value="0"/>
+    <arg name="risk_mode"    value="mahalanobis"/>
+    <arg name="v_stall"      value="20"/>
+    <arg name="slack_retry"  value="$(arg slack_retry)"/>
+  </include>
+</launch>

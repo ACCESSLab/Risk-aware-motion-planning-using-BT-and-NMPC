@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ncathitl</name>
+  <version>0.0.0</version>
+  <description>The ncathitl package</description>
+
+  <maintainer email="negasa@todo.todo">negasa</maintainer>
+
+  <license>TODO</license>
+      <buildtool_depend>catkin</buildtool_depend>
+    <depend>geometry_msgs</depend>
+    <depend>mavros_msgs</depend>
+    <depend>roscpp</depend>
+    <depend>rospy</depend>
+    <depend>std_msgs</depend>
+    <depend>message_generation</depend>
+    <depend>message_runtime</depend>
+    <depend>tf2</depend>
+    <depend>af_to_ros_middleware</depend>
+    <depend>trajectoryplanner</depend>
+    
+    <export>
+    </export>
+
+</package>

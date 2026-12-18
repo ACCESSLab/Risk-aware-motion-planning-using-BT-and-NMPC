@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!-- Ablation run: trajectory logger + closed-loop NMPC, files tagged with $(arg tag).
+     Not started here: AgentFly, the middleware and the prediction node. Start the prediction node with the SAME tag:
+       rosrun <pkg> PIT_node.py _run_tag:=<tag> _seed:=0
+     Included by the five case files; set the package / executable names below once. -->
+<launch>
+  <!-- case (set by the case files) -->
+  <arg name="tag"/>
+  <arg name="use_pred_cov"/>
+  <arg name="inflation_ft"/>
+  <arg name="soft_w"/>
+  <arg name="risk_mode"   default="mahalanobis"/>
+  <arg name="sep_ft"      default="2000"/>
+  <arg name="risk_eps"    default="0.05"/>
+
+  <!-- the same in every case -->
+  <arg name="v_stall"/>                                   <!-- required: stall speed (m/s), as you run it now -->
+  <arg name="slack_retry"  default="false"/>
+  <arg name="timed_points" default="first"/>
+  <arg name="data_dir"     default="/home/negasa/Documents/PIT Training codes and dataset"/>
+
+  <!-- package / executable names: CHECK these once -->
+  <arg name="pit_pkg"   default="Trajectory_prediction"/> <!-- package with traj_logger.py -->
+  <arg name="mpc_pkg"   default="trajectoryplanner"/>     <!-- package with the optimal_node executable -->
+  <arg name="mpc_type"  default="optimal_node"/>
+
+  <node pkg="$(arg pit_pkg)" type="traj_logger.py" name="traj_logger" output="screen">
+    <param name="run_tag" value="$(arg tag)"/>
+    <param name="out_dir" value="$(arg data_dir)"/>
+  </node>
+
+  <node pkg="$(arg mpc_pkg)" type="$(arg mpc_type)" name="optimal_node_pub" output="screen">
+    <param name="run_tag"      value="$(arg tag)"/>
+    <param name="debug_csv"    value="$(arg data_dir)/mpc.csv"/>
+    <param name="v_stall"      value="$(arg v_stall)"     type="double"/>
+    <param name="use_pred_cov" value="$(arg use_pred_cov)" type="bool"/>
+    <param name="inflation_ft" value="$(arg inflation_ft)" type="double"/>
+    <param name="soft_w"       value="$(arg soft_w)"      type="double"/>
+    <param name="risk_mode"    value="$(arg risk_mode)"   type="str"/>
+    <param name="sep_ft"       value="$(arg sep_ft)"      type="double"/>
+    <param name="risk_eps"     value="$(arg risk_eps)"    type="double"/>
+    <param name="slack_retry"  value="$(arg slack_retry)" type="bool"/>
+    <param name="timed_points" value="$(arg timed_points)" type="str"/>
+  </node>
+</launch>

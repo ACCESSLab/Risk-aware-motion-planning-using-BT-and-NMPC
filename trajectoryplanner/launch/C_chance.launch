@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- C: chance constraint P(within 2000 ft) at most 5 % per step, predicted covariance, slack (soft_w 1e9)
+     roslaunch <pkg> C_chance.launch v_stall:=<m/s>
+     prediction node (started separately): rosrun <pkg> PIT_node.py _run_tag:=C _seed:=0 -->
+<launch>
+  <arg name="slack_retry" default="false"/>
+  <include file="$(dirname)/ablation_common.launch">
+    <arg name="tag"          value="C"/>
+    <arg name="use_pred_cov" value="true"/>
+    <arg name="inflation_ft" value="2000"/>
+    <arg name="soft_w"       value="1e9"/>
+    <arg name="risk_mode"    value="chance"/>
+    <arg name="v_stall"      value="20"/>
+    <arg name="slack_retry"  value="$(arg slack_retry)"/>
+  </include>
+</launch>
