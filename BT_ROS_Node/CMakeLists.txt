@@ -89,6 +89,9 @@ target_link_libraries(agent1 ${BEHAVIOR_TREE_LIBRARY} ${catkin_LIBRARIES})
 add_executable(agent2 src/agent2.cpp src/dummy_nodes_ros.cpp)
 target_link_libraries(agent2 ${BEHAVIOR_TREE_LIBRARY} ${catkin_LIBRARIES})
 
+add_dependencies(agent1 ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+add_dependencies(agent2 ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+
 add_library(misc_lib INTERFACE)
 target_include_directories(misc_lib INTERFACE include/tBT_ROS_Node/misc.h)
 

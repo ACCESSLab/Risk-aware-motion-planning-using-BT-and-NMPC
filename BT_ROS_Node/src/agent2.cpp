@@ -73,13 +73,6 @@ void addSubBT(condtions cause, TiXmlElement* root, TiXmlElement* sequence,
 {
     int index = findaction(cause);
 
-    // Set the collision-free precondition of action 4 based on the conflict type
-    switch (conflict_type)
-    {
-        case 0: updateActionPrecondition(4, 0, OvertakingCollisionfree_c); break;
-        case 1: updateActionPrecondition(4, 0, ConvergingCollisionfree_c); break;
-        case 2: updateActionPrecondition(4, 0, Heads_onCollisionfree_c);   break;
-    }
 
     for (int i = 0; i < actionbank[index].numPrec; i++)
     {
@@ -126,30 +119,13 @@ void RegisterActions(BehaviorTreeFactory* factory)
     factory->registerNodeType<SaySomething>("SaySomething");
     factory->registerNodeType<findreturnwaypoint>("findreturnwaypoint");
     factory->registerNodeType<findnextwaypoint>("findnextwaypoint");
-    factory->registerNodeType<findnextwaypoint2>("findnextwaypoint2");
-    factory->registerNodeType<findnextwaypoint3>("findnextwaypoint3");
-    factory->registerNodeType<TurnRight_LOC_I>("TurnRight_LOC_I");
     factory->registerNodeType<TurnLeft_LOC_I>("TurnLeft_LOC_I");
-    factory->registerNodeType<ReturnManeuver>("ReturnManeuver");
-    factory->registerNodeType<TurnRight_Overtaking>("TurnRight_Overtaking");
-    factory->registerNodeType<TurnRight_Converging>("TurnRight_Converging");
-    factory->registerNodeType<TurnRight_Heads_on>("TurnRight_Heads_on");
     factory->registerNodeType<trajectorygen1>("trajectorygen1");
-    factory->registerNodeType<trajectorygen2>("trajectorygen2");
-    factory->registerNodeType<trajectorygen3>("trajectorygen3");
 
     factory->registerSimpleCondition("Returnwpt_identified",    std::bind(Returnwpt_identified));
     factory->registerSimpleCondition("nextwpt_idnfd1",          std::bind(nextwpt_idnfd1));
-    factory->registerSimpleCondition("nextwpt_idnfd2",          std::bind(nextwpt_idnfd2));
-    factory->registerSimpleCondition("nextwpt_idnfd3",          std::bind(nextwpt_idnfd3));
-    factory->registerSimpleCondition("Heads_onCollisionfree",   std::bind(Heads_onCollisionfree));
-    factory->registerSimpleCondition("LOC_ICollisionfree",      std::bind(LOC_ICollisionfree));
     factory->registerSimpleCondition("rank_0",                  std::bind(rank_0));
     factory->registerSimpleCondition("rank_1",                  std::bind(rank_1));
-    factory->registerSimpleCondition("OvertakingCollisionfree", std::bind(OvertakingCollisionfree));
-    factory->registerSimpleCondition("ConvergingCollisionfree", std::bind(ConvergingCollisionfree));
-    factory->registerSimpleCondition("ManeuverSelected",        std::bind(ManeuverSelected));
-    factory->registerSimpleCondition("ManeuverSelected1",       std::bind(ManeuverSelected1));
     factory->registerSimpleCondition("minSep",                  std::bind(minSep));
 }
 
@@ -173,8 +149,7 @@ int main(int argc, char** argv)
     RegisterActions(&factory);
 
     Tree tree1;
-    Tree tree2 = factory.createTreeFromFile(BT_FOLDER + "separation3.xml");
-    PublisherZMQ publisher_zmq(tree2, 20, 1550, 1555);  // Groot monitoring
+    //PublisherZMQ publisher_zmq(tree2, 20, 1550, 1555);  // Groot monitoring
 
     creatactionbank();
     std::cout << "...UAV 3 Started..." << std::endl;
@@ -186,56 +161,24 @@ int main(int argc, char** argv)
     std::mutex mtx_btsynthesized;
 
     // Task 0: minimum separation
-    auto task1 = std::async(std::launch::async, [&]() {
-        while (ros::ok() && status1 == NodeStatus::RUNNING)
-        {
-            mtx_taskassigned.lock();
-            if (taskassigned[0] == 1)
-            {
-                mtx_btsynthesized.lock();
-                if (btsynthesized[0] == 0)
-                {
-                    std::cout << "...UAV BT synthesized...\n" << std::endl;
-                    expandBT(minSep_c, listOfPrecondtions, "separation2.xml");
-                    tree1 = factory.createTreeFromFile(BT_FOLDER + "separation2.xml");
-                    btsynthesized[0] = 1;
-                }
-                else
-                {
-                    status1 = tree1.tickRoot();
-                }
-                mtx_btsynthesized.unlock();
-            }
-            mtx_taskassigned.unlock();
-            ros::spinOnce();
-        }
-    });
+    while (ros::ok() && status1 == NodeStatus::RUNNING)
+    {
+        ros::spinOnce();  // process callbacks (sets taskassigned[0])
 
-    // Task 1: maneuver selection
-    auto task2 = std::async(std::launch::async, [&]() {
-        while (ros::ok() && status2 == NodeStatus::RUNNING)
-        {
-            mtx_taskassigned.lock();
-            if (taskassigned[1] == 1)
-            {
-                mtx_btsynthesized.lock();
-                if (btsynthesized[1] == 0)
-                {
-                    expandBT(ManeuverSelected_c, listOfPrecondtions, "separation3.xml");
-                    btsynthesized[1] = 1;
-                }
-                else
-                {
-                    status2 = tree2.tickRoot();
-                }
-                mtx_btsynthesized.unlock();
-            }
-            mtx_taskassigned.unlock();
-            ros::spinOnce();
-        }
-    });
+        if (taskassigned[0] != 1)
+            continue;
 
-    task1.wait();
-    task2.wait();
+        if (btsynthesized[0] == 0)
+        {
+            std::cout << "...UAV BT synthesized...\n" << std::endl;
+            expandBT(minSep_c, listOfPrecondtions, "separation2.xml");
+            tree1 = factory.createTreeFromFile(BT_FOLDER + "separation2.xml");
+            btsynthesized[0] = 1;
+        }
+        else
+        {
+            status1 = tree1.tickRoot();
+        }
+    }
     return 0;
 }
